@@ -16,7 +16,7 @@ jobs:
         id: cache-deps
         uses: ./.github/actions/cached-deps #relative to root folder of your project
         with:
-          caching: 'false' #this value is sent to the input of the custom action
+          caching: 'false' #this value is sent to the input of the custom action #comment just to test
       - name: Output Information
         run: echo "Cache used? ${{ steps.cache-deps.outputs.used-cache}}"
       - name: Lint code
