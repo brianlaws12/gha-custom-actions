@@ -5,8 +5,8 @@ const exec = require('@actions/exec')
 function run(){
 
     const bucket = core.getInput('bucket', {required: true});
-    const bucketRegion = core.getInput('bucketRegion', {required: true});
-    const distFolder = core.getInput('distFolder', {required: true});
+    const bucketRegion = core.getInput('bucket-region', {required: true});
+    const distFolder = core.getInput('dist-folder', {required: true});
 
     const s3Uri = `s3://${bucket}`
     //Upload files
