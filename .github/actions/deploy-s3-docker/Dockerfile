@@ -1,9 +1,11 @@
-FROM python:3
+FROM python:3.12-slim
 
-COPY requirements.txt /requirements.txt
+WORKDIR /app
 
-RUN pip install -r requirements.txt
+COPY requirements.txt .
 
-COPY deployment.py /deployment.py
+RUN pip install --no-cache-dir -r requirements.txt
 
-CMD ["python", "/deployment.py"]
+COPY . .
+
+CMD ["python", "deployment.py"]
