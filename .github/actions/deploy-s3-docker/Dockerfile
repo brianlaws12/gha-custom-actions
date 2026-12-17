@@ -8,4 +8,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-CMD ["python", "deployment.py"]
+RUN ls -la /app
+
+CMD ["python", "/app/deployment.py"]
