@@ -86,9 +86,16 @@ jobs:
           aws-region: us-east-1
       - name: Verify AWS Identity
         run: aws sts get-caller-identity
+      # - name: Deploy site
+      #   id: deploy
+      #   uses: ./.github/actions/deploy-s3-javascript
+      #   with:
+      #     bucket: gha-custom-action-hosting23c3e19c5d3e6f7e9c8b04c9b6
+      #     bucket-region: us-east-1
+      #     dist-folder: ./dist
       - name: Deploy site
         id: deploy
-        uses: ./.github/actions/deploy-s3-javascript
+        uses: ./.github/actions/deploy-s3-docker
         with:
           bucket: gha-custom-action-hosting23c3e19c5d3e6f7e9c8b04c9b6
           bucket-region: us-east-1
@@ -96,7 +103,6 @@ jobs:
       - name: Output Information
         run: |
           echo "Live URL: ${{ steps.deploy.outputs.websiteUrl }}"
-        
   # information:
   #   runs-on: ubuntu-latest
   #   steps:
