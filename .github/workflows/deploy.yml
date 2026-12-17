@@ -3,9 +3,9 @@ on:
   push:
     branches:
       - master
-permissions:
-  id-token: write
-  contents: read
+permissions: #These permissions tell GitHub what the workflow is allowed to access or do
+  id-token: write #This permission allows your GitHub Actions workflow to request an OIDC token from GitHub
+  contents: read #This permission allows the workflow to read the contents of your GitHub repository
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -87,11 +87,15 @@ jobs:
       - name: Verify AWS Identity
         run: aws sts get-caller-identity
       - name: Deploy site
+        id: deploy
         uses: ./.github/actions/deploy-s3-javascript
         with:
           bucket: gha-custom-action-hosting23c3e19c5d3e6f7e9c8b04c9b6
           bucket-region: us-east-1
           dist-folder: ./dist
+      - name: Output Information
+        run: |
+          echo "Live URL: ${{ steps.deploy.outputs.websiteUrl }}"
         
   # information:
   #   runs-on: ubuntu-latest
